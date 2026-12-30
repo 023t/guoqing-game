@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027元旦知识大闯关 · 四年级 · 随机题库版</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  background:linear-gradient(170deg,#c62828 0%,#a41515 45%,#8e0f0f 100%);
+  min-height:100vh;color:#3d2410;
+  padding:18px 12px 40px;
+}
+.wrap{max-width:860px;margin:0 auto}
+
+/* 纸卡 */
+.card{
+  background:#fff8ee;border-radius:22px;
+  box-shadow:0 12px 34px rgba(60,0,0,.35);
+  border:4px solid #f0c46a;
+  padding:26px 24px;position:relative;
+}
+.card::before{
+  content:"";position:absolute;inset:7px;
+  border:2px dashed #e8b955;border-radius:16px;pointer-events:none;
+}
+.inner{position:relative;z-index:1}
+
+/* 抬头 */
+.head{text-align:center;padding:8px 0 18px}
+.lantern{font-size:34px;letter-spacing:6px}
+h1{
+  font-size:34px;color:#c62828;letter-spacing:2px;margin:6px 0 4px;
+  text-shadow:1px 2px 0 #f6dfae;
+}
+.sub{font-size:15px;color:#a0551a;font-weight:bold}
+.year{font-size:52px;color:#f0a500;letter-spacing:4px;line-height:1.1}
+
+/* 进度 */
+.barbox{background:#fdeecf;border-radius:14px;padding:12px 14px;margin:14px 0 20px;border:2px solid #f0c46a}
+.barline{display:flex;justify-content:space-between;font-size:14px;color:#8a4a12;font-weight:bold;margin-bottom:8px}
+.bar{height:16px;background:#f6dfae;border-radius:10px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#ffb300,#e53935);border-radius:10px;transition:width .4s}
+
+/* 题目 */
+.tag{display:inline-block;background:#c62828;color:#fff;font-size:13px;padding:4px 12px;border-radius:20px;font-weight:bold}
+.qnum{font-size:15px;color:#a0551a;font-weight:bold;margin-left:8px}
+.qtext{font-size:24px;line-height:1.6;margin:14px 0 18px;font-weight:bold;color:#4a2a0e}
+.opts{display:grid;gap:12px}
+.opt{
+  display:flex;align-items:flex-start;gap:12px;
+  background:#fff;border:3px solid #f0c46a;border-radius:16px;
+  padding:14px 16px;font-size:19px;cursor:pointer;
+  transition:.18s;text-align:left;width:100%;font-family:inherit;color:#3d2410;
+}
+.opt:hover{background:#fff4dc;transform:translateY(-2px)}
+.opt:focus-visible{outline:4px solid #ffb300;outline-offset:2px}
+.key{
+  flex:0 0 34px;height:34px;border-radius:50%;
+  background:#fde0a8;color:#a0551a;font-weight:bold;
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+}
+.opt.right{background:#e8f7dd;border-color:#5aa32f}
+.opt.right .key{background:#5aa32f;color:#fff}
+.opt.wrong{background:#fde4e0;border-color:#e0533d}
+.opt.wrong .key{background:#e0533d;color:#fff}
+.mark{margin-left:auto;font-size:22px;font-weight:bold}
+
+/* 解析 */
+.expl{
+  margin-top:18px;background:#eef6ff;border-left:8px solid #2f7fd1;
+  border-radius:12px;padding:14px 16px;font-size:17px;line-height:1.75;color:#234;
+  display:none;
+}
+.expl.show{display:block;animation:pop .3s}
+.expl b{color:#c62828}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* 按钮 */
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{
+  flex:1 1 160px;border:none;border-radius:14px;padding:15px 18px;
+  font-size:18px;font-weight:bold;cursor:pointer;font-family:inherit;
+  background:linear-gradient(180deg,#ffb300,#f08c00);color:#fff;
+  box-shadow:0 5px 0 #c96f00;transition:.12s;
+}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c96f00}
+.btn.ghost{background:#fff;color:#c62828;border:3px solid #e8a33d;box-shadow:0 5px 0 #e8c98d}
+.btn:focus-visible{outline:4px solid #ffb300;outline-offset:2px}
+
+/* 结果 */
+.medal{text-align:center;font-size:76px;line-height:1.1}
+.score{text-align:center;font-size:52px;color:#c62828;font-weight:bold;margin:6px 0}
+.score small{font-size:22px;color:#a0551a}
+.review{margin-top:18px;display:grid;gap:10px}
+.rv{background:#fff;border:2px solid #f0c46a;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.6}
+.rv .r{color:#2e7d32;font-weight:bold}
+.rv .w{color:#d32f2f;font-weight:bold}
+.rv span.t{display:block;color:#8a4a12;font-size:15px;margin-top:4px;line-height:1.6}
+.note{margin-top:16px;font-size:14px;color:#a0551a;text-align:center;line-height:1.7}
+
+/* 开始页 */
+.start{text-align:center}
+.start .big{font-size:20px;line-height:2;color:#5a3416;margin:16px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+.pick{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;
+  margin:14px 0 4px;font-size:15px;color:#8a4a12;font-weight:bold}
+.pick select{font-size:16px;font-weight:bold;color:#c62828;background:#fff8ee;
+  border:3px solid #f0c46a;border-radius:12px;padding:6px 10px}
+.chip{background:#fde0a8;color:#8a4a12;border-radius:20px;padding:6px 14px;font-size:14px;font-weight:bold}
+
+/* 打印 */
+@media print{
+  body{background:#fff;padding:0}
+  .card{border:none;box-shadow:none;border-radius:0;padding:0}
+  .card::before{display:none}
+  .noprint{display:none!important}
+  #paper{display:block!important}
+}
+#paper{display:none}
+.ptitle{text-align:center;font-size:26px;color:#c62828;font-weight:bold;margin-bottom:4px}
+.pinfo{display:flex;gap:20px;justify-content:center;font-size:15px;margin:10px 0 18px;color:#555}
+.pq{font-size:16px;line-height:1.9;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #ccc}
+.pq b{color:#333}
+.pans{margin-top:22px;border:2px solid #333;border-radius:8px;padding:12px}
+.pans h4{font-size:16px;margin-bottom:8px}
+.pans table{border-collapse:collapse;width:100%;text-align:center;font-size:15px}
+.pans td,.pans th{border:1px solid #999;padding:8px}
+.pans th{background:#fde0a8}
+.teacher{margin-top:26px;display:flex;gap:30px;font-size:15px;color:#555}
+.teacher div{flex:1;border-top:1px solid #999;padding-top:6px}
+.snow{position:fixed;top:0;left:0;pointer-events:none;z-index:0;opacity:.5}
+</style>
+</head>
+<body>
+<canvas class="snow" id="snow"></canvas>
+<div class="wrap">
+ <div class="card"><div class="inner">
+
+  <div class="head">
+    <div class="lantern">🏮 🎆 🏮</div>
+    <div class="year">2027</div>
+    <h1>元旦知识大闯关</h1>
+    <div class="sub">小学四年级 · 班级元旦班会专用</div>
+  </div>
+
+  <!-- 开始页 -->
+  <div id="startPage" class="start">
+    <div class="big">
+      小朋友，新年好呀！<br>
+      这里有 <b style="color:#c62828">随机抽出的关卡</b> 等着你，<br>
+      答完每一关都能看到讲解 🎈
+    </div>
+    <div class="chips">
+      <div class="chip">元旦小知识</div>
+      <div class="chip">动脑筋数学</div>
+      <div class="chip">成语灯谜</div>
+      <div class="chip">新年好习惯</div>
+      <div class="chip">民俗小百科</div>
+    </div>
+    <div class="pick">
+      <span>这一轮出</span>
+      <select id="perSel">
+        <option>5</option><option selected>10</option><option>15</option><option>20</option>
+      </select>
+      <span>题，题库共 <b id="bankNum">0</b> 道，<b>每轮随机不重样</b></span>
+    </div>
+    <p class="note">建议两人一组一起答，可以把答案说给同桌听</p>
+    <div class="btns noprint">
+      <button class="btn" id="startBtn">开始闯关 →</button>
+      <button class="btn ghost" onclick="printPaper()">🖨 打印答题纸</button>
+    </div>
+  </div>
+
+  <!-- 答题页 -->
+  <div id="quizPage" style="display:none">
+    <div class="barbox">
+      <div class="barline"><span id="qTag">第 1 关</span><span id="scoreTag">答对 0 题</span></div>
+      <div class="bar"><i id="barIn" style="width:0%"></i></div>
+    </div>
+    <div><span class="tag" id="catTag"></span><span class="qnum" id="qNum"></span></div>
+    <div class="qtext" id="qText"></div>
+    <div class="opts" id="opts"></div>
+    <div class="expl" id="expl"></div>
+    <div class="btns noprint">
+      <button class="btn" id="nextBtn" style="display:none" onclick="nextQ()">下一关 →</button>
+    </div>
+    <p class="note noprint">小提示：键盘按 <b>A B C D</b> 选答案，按 <b>回车</b> 进入下一关</p>
+  </div>
+
+  <!-- 结果页 -->
+  <div id="endPage" style="display:none">
+    <div class="medal" id="medal">🏆</div>
+    <div class="score" id="finalScore">0<small> / 10 题</small></div>
+    <p class="note" id="endWord"></p>
+    <div class="review" id="review"></div>
+    <div class="btns noprint">
+      <button class="btn" onclick="restart()">🔄 再闯一次</button>
+      <button class="btn ghost" onclick="printResult()">🖨 打印成绩单</button>
+    </div>
+  </div>
+
+  <!-- 打印：空白答题纸 -->
+  <div id="paper">
+    <div class="ptitle">2027 元旦知识大闯关 · 答题纸</div>
+    <div class="pinfo"><span>班级：__________</span><span>姓名：__________</span><span>得分：______ / 10</span></div>
+    <div id="paperList"></div>
+    <div class="pans">
+      <h4>答案表（把你认为对的字母圈起来）</h4>
+      <table><tr id="paperHead"></tr><tr id="paperRow"></tr></table>
+    </div>
+    <div class="teacher"><div>家长签名：____________</div><div>老师评语：____________________</div></div>
+  </div>
+
+ </div></div>
+</div>
+
+<script>
+/* ============ 题库：想改题就改这里 ============ */
+const BANK = [
+ {cat:"元旦知识", q:"“元旦”这两个字，“元”是什么意思呀？", opts:["第一、开头", "圆形", "快乐", "很远"], a:0,
+  e:"<b>“元”是“第一、开头”的意思，“旦”是早晨。</b>元旦合起来就是“新年的第一个早晨”。古人写字，“旦”上面的“日”是太阳，下面一横是地平线，太阳刚从地平线升起来，是不是很像一幅小画？"},
+ {cat:"元旦知识", q:"我们现在把 1 月 1 日叫作“元旦”，这个规定是哪一年定下来的？", opts:["1911 年", "1949 年", "1978 年", "2000 年"], a:1,
+  e:"<b>1949 年。</b>新中国成立时决定：公历 1 月 1 日叫“元旦”，农历正月初一叫“春节”。所以元旦和春节不是同一天，元旦看日历上的数字，春节要等月亮"},
+ {cat:"动脑筋", q:"12 月 31 日是星期四，那第二天——元旦是星期几？", opts:["星期四", "星期五", "星期六", "星期日"], a:1,
+  e:"<b>星期五。</b>星期是 7 天一圈，过一天就往后数一格：星期四的后一天就是星期五。12 月 31 日是一年的最后一天，它的“第二天”自然翻到新的一年啦。"},
+ {cat:"成语灯谜", q:"新年到了，想祝班里“一切事物都变得崭新、气象全新”，用哪个成语最合适？", opts:["一心一意", "万象更新", "井井有条", "其乐融融"], a:1,
+  e:"<b>万象更新。</b>“万象”指宇宙间所有的事物，“更”是改变，“新”是崭新。它是新年贺词里的老熟客，横批、贺卡上都常见。"},
+ {cat:"新年好习惯", q:"下面哪一条新年计划，最有可能真的做到？", opts:["我以后每天都考 100 分", "我每天晚上读 15 分钟课外书", "我再也不犯任何错误", "我每天玩 5 小时游戏"], a:1,
+  e:"<b>第 2 条。</b>因为它具体、做得到、还能天天检查。第 1 条和第 3 条谁也保证不了，第 4 条对身体和眼睛不好。定目标的小窍门：<b>说清楚“做什么、做多久”</b>，比如“每天读 15 分钟”，比“我要好好读书”有用得多。"},
+ {cat:"民俗小百科", q:"过年时有人把“福”字倒着贴，大家说这叫“福到了”。这是为什么？", opts:["倒着贴才不会掉", "“倒”和“到”读音一样，图个吉利", "写着写着贴反了", "这样字更大更好看"], a:1,
+  e:"<b>因为“倒”和“到”同音。</b>福字倒过来，就是“福到了”。中国人过年特别喜欢这样的谐音吉祥话：年糕＝年年高，鱼＝年年有余，橘子＝大吉大利。"},
+ {cat:"动脑筋", q:"2027 年一共有多少天？（小提示：年份能不能被 4 整除，决定它是不是闰年）", opts:["365 天", "366 天", "364 天", "360 天"], a:0,
+  e:"<b>365 天，是平年。</b>判断口诀：年份能被 4 整除的是闰年（整百年还要能被 400 整除）。2027 ÷ 4 = 506 余 3，除不尽，所以是平年，2 月只有 28 天。2024 年就是闰年，那年有 366 天。"},
+ {cat:"动脑筋", q:"元旦班会上，4 个好朋友互相握手，每两个人握一次，一共要握几次？", opts:["4 次", "5 次", "6 次", "8 次"], a:2,
+  e:"<b>6 次。</b>可以这样数：第 1 个人和另外 3 人握（3 次），第 2 个人还剩 2 个没握（2 次），第 3 个人只剩 1 个（1 次），3+2+1=6。班会上可以真的请 4 位同学站起来握一握、数一数，比听讲记得牢。"},
+ {cat:"成语灯谜", q:"灯谜时间：“年年有余”里的“余”，谜底是水里一种到处都有的动物，它是——", opts:["虾", "鱼", "蟹", "乌龟"], a:1,
+  e:"<b>鱼。</b>“鱼”和“余”同音，所以过年餐桌上总要有一条鱼，寓意“年年有余”——每年都有富余、有剩头。很多地方这条鱼还不吃完，留一点到第二天，叫“有头有尾”。"},
+ {cat:"新年好习惯", q:"寒假里，写完作业后先把书包和书桌收拾整齐，第二天找东西快多了。这说明——", opts:["收拾桌子是浪费时间", "有条理能省下更多时间", "东西越多越好", "作业不用检查"], a:1,
+  e:"<b>有条理能省下更多时间。</b>花 3 分钟收好，第二天少翻 10 分钟。新年给自己定的小规矩里，最管用的往往不是“更努力”，而是“更有序”：固定的位置、固定的时间、固定的顺序。"},
+ {cat:"元旦知识", q:"元旦是每年公历的几月几日？", opts:["1月1日", "2月1日", "农历正月初一", "12月25日"], a:0,
+  e:"<b>1 月 1 日。</b>公历新年的第一天就是元旦。农历正月初一叫春节，两个节日不是同一天，有时候还会差上一个月呢。"},
+ {cat:"元旦知识", q:"“旦”这个字，画的是太阳刚从地平线上升起来。下面哪个字和它长得最像这个意思？", opts:["早", "明", "旵都", "日"], a:0,
+  e:"<b>“早”。</b>“旦”下面是地平线，太阳刚露头就是早晨；“早”上面是“日”，也和太阳有关。古人造字常把看到的东西画下来，这就是象形字。"},
+ {cat:"元旦知识", q:"下面哪一种说法是对的？", opts:["元旦是我国最古老的节日", "古代也有人过“元旦”，但指的是农历新年", "元旦和圣诞节是同一个节日", "元旦只在闰年才有"], a:1,
+  e:"<b>古代也有“元旦”，但指农历正月初一。</b>“元旦”这个词很老，古书里就有了。直到 1949 年，才把公历 1 月 1 日定为元旦，把农历新年改叫春节。"},
+ {cat:"元旦知识", q:"“新年快乐”用英语怎么说？", opts:["Merry Christmas", "Happy New Year", "Happy Birthday", "Hello"], a:1,
+  e:"<b>Happy New Year。</b>Happy 是“快乐”，New Year 是“新年”。Merry Christmas 是“圣诞快乐”，别弄混啦。"},
+ {cat:"元旦知识", q:"过完元旦，马上就要来的是哪个节气？它是一年里白天最短的时候已经过去了。", opts:["冬至", "小寒", "大寒", "立春"], a:1,
+  e:"<b>小寒。</b>冬至一般在 12 月 21 日或 22 日，是一年里白天最短、黑夜最长的一天；过了冬至就叫“进九”，接着是小寒、大寒，天气最冷。所以元旦前后常是一年最冷的时候，出门要戴围巾手套。"},
+ {cat:"动脑筋", q:"2027 年元旦是星期五，那么 2027 年 1 月 10 日是星期几？", opts:["星期日", "星期一", "星期二", "星期三"], a:0,
+  e:"<b>星期日。</b>1 月 1 日是星期五，往后数 7 天（1 月 8 日）还是星期五，再数 2 天就是星期日。算星期的小窍门：<b>先跳 7 的倍数，再数剩下的</b>。"},
+ {cat:"动脑筋", q:"妈妈把一根彩带剪成 3 段，一共剪了几刀？", opts:["2 刀", "3 刀", "4 刀", "1 刀"], a:0,
+  e:"<b>2 刀。</b>剪 1 刀变成 2 段，剪 2 刀变成 3 段，<b>段数总比刀数多 1</b>。这类题最容易顺口答成 3 刀，动手拿张纸条试一试就明白了。"},
+ {cat:"动脑筋", q:"元旦联欢会 8:30 开始，11:00 结束，一共开了多长时间？", opts:["2 小时 30 分", "3 小时", "3 小时 30 分", "2 小时"], a:0,
+  e:"<b>2 小时 30 分。</b>8:30 到 10:30 是 2 小时，再到 11:00 还差 30 分钟。算时间先整后零，就不容易错。"},
+ {cat:"动脑筋", q:"班里有 30 人，元旦交换贺卡，每两人之间只交换 1 张，一共要准备多少张？", opts:["30 张", "60 张", "435 张", "900 张"], a:2,
+  e:"<b>435 张。</b>第 1 个人和另外 29 人各 1 张，第 2 个人还剩 28 张要准备…… 29+28+…+2+1=435。握手、比赛场次、连线，都是这一类“两两配对”的题，记住<b>从 n-1 一路加到 1</b>。"},
+ {cat:"动脑筋", q:"2027 年是平年，那么它的 2 月有多少天？", opts:["28 天", "29 天", "30 天", "31 天"], a:0,
+  e:"<b>28 天。</b>平年 2 月 28 天，闰年 2 月 29 天，多出来的那一天就叫“闰日”。2028 年能被 4 整除，是闰年，那年 2 月就有 29 天。"},
+ {cat:"动脑筋", q:"一个正方形彩纸，把它的角剪掉 1 个，最多会剩下几个角？", opts:["3 个", "4 个", "5 个", "6 个"], a:2,
+  e:"<b>5 个。</b>沿着角斜着剪一刀，原来的 1 个角没了，却新冒出 2 个角，4-1+2=5。如果正好沿着对角线剪，就只剩 3 个角。做题前先画一画，比空想快得多。"},
+ {cat:"动脑筋", q:"新年挂灯笼，按“红、黄、红、黄”这样排下去，第 9 个灯笼是什么颜色？", opts:["红色", "黄色", "看不出来", "一半红一半黄"], a:0,
+  e:"<b>红色。</b>2 个一循环，奇数位置都是红，偶数位置都是黄，9 是奇数所以是红色。遇到“按规律排列”的题，先找出<b>几个一组在重复</b>，再用除法看余数。"},
+ {cat:"成语灯谜", q:"灯谜：“岁岁平安”打一农作物，谜底是——", opts:["稻", "麦", "玉米", "花生"], a:0,
+  e:"<b>稻（稻谷）。</b>取“岁岁”谐音“穗穗”，稻穗一个挨一个，粒粒饱满就是好年成。灯谜最爱玩谐音，过年说“年年有余”“岁岁平安”，都是这个路子。"},
+ {cat:"成语灯谜", q:"下面哪个成语是形容“大家一起努力，就像划船一起使劲”的？", opts:["一心一意", "同心协力", "张灯结彩", "喜气洋洋"], a:1,
+  e:"<b>同心协力。</b>心往一处想，劲往一处使。班集体最需要的就是这四个字：大扫除、合唱比赛，靠的都是同心协力。"},
+ {cat:"成语灯谜", q:"“张灯结彩”里的“彩”，指的是什么？", opts:["彩色的绸带和装饰", "彩票", "彩虹", "彩色粉笔"], a:0,
+  e:"<b>彩色的绸带、纸条等装饰。</b>张灯是挂起灯笼，结彩是系上彩绸，合起来就是形容节日热热闹闹的样子。过年街上、教室里挂的拉花，就是“结彩”。"},
+ {cat:"成语灯谜", q:"灯谜：“十五的月亮”打一成语，谜底是——", opts:["花好月圆", "一目了然", "光明正大", "水中捞月"], a:0,
+  e:"<b>花好月圆。</b>农历十五的月亮最圆，正好对上“月圆”。这个成语常拿来祝愿家人团聚、日子美满。"},
+ {cat:"成语灯谜", q:"新年写“福”字、“春”字，下面哪种贴法才对？", opts:["“福”字正着贴在大门正中", "大门上的“福”也要倒着贴", "把“春”字贴成倒的才吉利", "随便贴在什么地方都行"], a:0,
+  e:"<b>大门上的“福”字要正着贴。</b>正门是迎福的地方，倒贴反而像“把福倒出去了”。屋里的柜子、水缸上可以倒贴，取“福到了”的意思。“春”字一般也不倒贴。"},
+ {cat:"新年好习惯", q:"寒假里每天先看半小时动画片再写作业，结果常常写到很晚。最好的办法是——", opts:["干脆不写作业", "先写作业再看动画，把顺序换一换", "一边看一边写", "让爸爸妈妈帮忙写"], a:1,
+  e:"<b>把顺序换一换。</b>先做完该做的事，剩下的时间玩起来才踏实，这叫“先苦后甜”。把喜欢的事当奖励放在后面，比硬忍着管用得多。"},
+ {cat:"新年好习惯", q:"想把“每天练字”坚持下来，下面哪个办法最管用？", opts:["一次练 2 小时，练到手酸", "每天固定时间练 10 分钟，并在日历上打勾", "想起来才练一次", "等开学前一天一起补"], a:1,
+  e:"<b>时间短一点、时间固定、还能打勾记录。</b>习惯靠的是天天做，不是一次做很多。日历上的勾会越连越长，看着就不想断掉，这比下决心有用。"},
+ {cat:"新年好习惯", q:"过新年收到压岁钱，比较聪明的做法是——", opts:["马上去买好多零食", "一部分存起来，一部分买真正需要的东西", "全部借给同学", "藏在枕头底下不用管"], a:1,
+  e:"<b>分开放：一部分存起来，一部分买需要的。</b>可以请爸爸妈妈帮你开个存钱的小本子，记下每一笔进出。会管钱的人，长大后才不容易为钱发愁。"},
+ {cat:"新年好习惯", q:"走亲戚时，长辈给你夹菜、问学习情况，最得体的做法是——", opts:["低头玩手机不说话", "道声谢谢，简单回答，先让长辈动筷子", "扭头说不想吃", "只顾自己挑爱吃的菜"], a:1,
+  e:"<b>道谢、简短回答、请长辈先用。</b>过年的礼仪其实就三件事：说“谢谢”“新年好”，等长辈先动筷子，不打断大人说话。会招呼人的孩子，走到哪儿都受欢迎。"},
+ {cat:"新年好习惯", q:"元旦那天，你最想感谢的是谁？", opts:["只有送我礼物的人", "每天照顾我、陪我长大的家人和老师", "我讨厌的同学", "谁都不用谢"], a:1,
+  e:"<b>家人和老师。</b>过年收到的礼物会旧，但每天给你做饭、接送、讲题的人一直在。新年的第一句话，可以是一句“谢谢你，辛苦了”——这句话比礼物更让人开心。"},
+ {cat:"新年好习惯", q:"寒假里看电视、看平板，下面哪种做法对眼睛最好？", opts:["离屏幕越近看得越清楚", "看 20 分钟就抬头看看远处，每天到户外玩一会儿", "躺着看更舒服", "关着灯看更有感觉"], a:1,
+  e:"<b>看一会儿就让眼睛歇一歇，多到户外去。</b>可以记住“20-20”小规矩：看 20 分钟，望 20 秒远处。户外活动能让眼睛放松，是保护视力最好的办法之一。"},
+ {cat:"新年好习惯", q:"和同学闹别扭了，新年里想和好，最好的第一步是——", opts:["等对方先来道歉", "主动说一句“新年好，我们和好吧”", "让别的同学去传话", "再也不理他"], a:1,
+  e:"<b>自己先开口。</b>先说“和好”的人不是输，而是更勇敢。一句“刚才我也有不对”，常常就能把一整学期的不开心翻过去。"},
+ {cat:"新年好习惯", q:"新年计划定下来了，过了一周发现没做到，应该——", opts:["干脆全部放弃", "看看是哪里太难，把目标改小一点再试", "怪爸爸妈妈没提醒", "等明年再说"], a:1,
+  e:"<b>把目标改小一点，接着做。</b>做不到往往不是你懒，而是目标定得太大：“每天读 30 分钟”坚持不了，就改成“每天读 10 分钟”。<b>能做到的计划，才是好计划。</b>"},
+ {cat:"民俗小百科", q:"过年时长辈给小朋友钱，这个钱叫什么？", opts:["压岁钱", "零花钱", "辛苦钱", "压箱钱"], a:0,
+  e:"<b>压岁钱。</b>“岁”和“祟”同音，传说这个钱能压住邪祟、保佑孩子平安长大，所以又叫“压祟钱”。现在的压岁钱更多是一份祝福。"},
+ {cat:"民俗小百科", q:"除夕夜一家人围在一起吃的那顿饭叫——", opts:["早饭", "团圆饭（年夜饭）", "下午茶", "生日宴"], a:1,
+  e:"<b>团圆饭，也叫年夜饭。</b>不管在外面多远，大家都要赶回家吃这顿饭。饭桌上的鱼、年糕、饺子，每一样都有好彩头。"},
+ {cat:"民俗小百科", q:"过年包饺子，有人会在饺子里包一枚洗干净的硬币，吃到的人据说——", opts:["新的一年有好运气", "要扫地", "要多写作业", "要生病"], a:0,
+  e:"<b>新的一年有好运气。</b>这是有些地方的老习俗，吃到的人会被大家恭喜。不过现在更多用花生、红枣来代替硬币，更安全。"},
+ {cat:"民俗小百科", q:"贴春联时，上联应该贴在——", opts:["左边", "右边（面对大门时的右手边）", "门楣（门的上方）", "地上"], a:1,
+  e:"<b>面对大门时的右手边。</b>横批从右往左写时，上联贴右边、下联贴左边；如果横批是从左往右写的，就跟着横批的方向贴。横批贴门的上方，两边竖的是上下联。"},
+ {cat:"民俗小百科", q:"过年时人们舞龙舞狮，主要想表达什么？", opts:["锻炼身体", "驱邪祈福、热热闹闹庆新年", "比赛谁跑得快", "练习跑步"], a:1,
+  e:"<b>驱邪祈福、增添喜庆。</b>龙和狮在传说里能赶走不好的东西、带来好运，锣鼓一响，整条街都热闹起来。很多地方还讲究“狮子采青”，图个好彩头。"},
+ {cat:"民俗小百科", q:"北方过年有吃饺子的习惯，南方很多地方过年必吃的是——", opts:["年糕", "粽子", "月饼", "元宵之外的汤圆"], a:0,
+  e:"<b>年糕。</b>年糕谐音“年高”，寓意一年比一年高、一年比一年好。北方饺子形似元宝，取“招财进宝”，一方水土一方年俗。"},
+ {cat:"民俗小百科", q:"大年初一早上，很多地方讲究不说不吉利的话、不扫地，这是因为——", opts:["怕累着", "想把“财气、福气”留在家里", "家里太干净", "没人愿意扫"], a:1,
+  e:"<b>想把好东西留在家中。</b>老规矩里，初一扫地会把“财气”扫出去，所以就算要扫，也从门口往屋里扫。这些讲究说到底是图个好心情。"},
+ {cat:"民俗小百科", q:"元宵节是春节的最后一场热闹，它一定在——", opts:["农历正月十五", "公历1月15日", "农历腊月三十", "元旦后第七天"], a:0,
+  e:"<b>农历正月十五。</b>正月是元月，古人称夜为“宵”，所以叫元宵。这天要吃汤圆、赏花灯、猜灯谜，过完元宵，这个年才算真的过完啦。"}
+];
+
+/* 每次进入随机抽 10 题，选项顺序也打乱 */
+let PER_ROUND = 10;
+let QUIZ = [];
+
+function shuffle(a){
+  for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function newRound(){
+  QUIZ = shuffle(BANK.slice()).slice(0, PER_ROUND).map(function(q){
+    const order = shuffle(q.opts.map(function(_,i){return i;}));
+    return {cat:q.cat, q:q.q, e:q.e,
+            opts:order.map(function(i){return q.opts[i];}),
+            a:order.indexOf(q.a)};
+  });
+}
+
+/* ============ 题库结束 ============ */
+
+const LET = ["A","B","C","D"];
+let idx = 0, right = 0, wrongList = [], answered = false;
+
+const $ = id => document.getElementById(id);
+
+function showPage(p){
+  ["startPage","quizPage","endPage"].forEach(k => $(k).style.display = (k===p ? "block" : "none"));
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function loadQ(){
+  answered = false;
+  const q = QUIZ[idx];
+  $("qTag").textContent = "第 " + (idx+1) + " 关 / 共 " + QUIZ.length + " 关";
+  $("scoreTag").textContent = "答对 " + right + " 题";
+  $("barIn").style.width = (idx/QUIZ.length*100) + "%";
+  $("catTag").textContent = q.cat;
+  $("qNum").textContent = "第 " + (idx+1) + " 题";
+  $("qText").textContent = q.q;
+  $("expl").className = "expl";
+  $("expl").innerHTML = "💡 " + q.e;
+  $("nextBtn").style.display = "none";
+  $("nextBtn").textContent = (idx === QUIZ.length-1) ? "看我的成绩 🎉" : "下一关 →";
+
+  const box = $("opts"); box.innerHTML = "";
+  q.opts.forEach((t, i) => {
+    const b = document.createElement("button");
+    b.className = "opt"; b.id = "opt" + i;
+    b.innerHTML = '<span class="key">' + LET[i] + '</span><span>' + t + '</span><span class="mark" id="mk' + i + '"></span>';
+    b.onclick = () => pick(i);
+    box.appendChild(b);
+  });
+}
+
+function pick(i){
+  if (answered) return;
+  answered = true;
+  const q = QUIZ[idx];
+  if (i === q.a){
+    $("opt"+i).classList.add("right");
+    $("mk"+i).textContent = "✔";
+    right++;
+  } else {
+    $("opt"+i).classList.add("wrong");
+    $("mk"+i).textContent = "✘";
+    $("opt"+q.a).classList.add("right");
+    $("mk"+q.a).textContent = "✔";
+    wrongList.push({n: idx+1, q: q.q, your: q.opts[i], ok: q.opts[q.a], e: q.e});
+  }
+  $("scoreTag").textContent = "答对 " + right + " 题";
+  $("expl").classList.add("show");
+  $("nextBtn").style.display = "block";
+  $("nextBtn").focus();
+}
+
+function nextQ(){
+  if (!answered) return;
+  if (idx === QUIZ.length - 1){ finish(); return; }
+  idx++; loadQ();
+}
+
+function finish(){
+  $("barIn").style.width = "100%";
+  const total = QUIZ.length, p = right/total;
+  let m = "🎉", word = "";
+  if (p === 1){ m = "🏆"; word = "满分通关！你就是咱们班的“元旦小博士”，去给同桌讲讲那道握手题吧！"; }
+  else if (p >= 0.8){ m = "🥈"; word = "闯关成功！只差一点点就满分啦，看看下面的错题讲解，再试一次一定行。"; }
+  else if (p >= 0.6){ m = "🥉"; word = "不错哦！大部分都答对了，剩下的几关听一听讲解，你就全明白了。"; }
+  else { m = "🌟"; word = "第一次闯关有点难很正常！把下面的讲解读一读，再来一次，进步会很明显。"; }
+  $("medal").textContent = m;
+  $("finalScore").innerHTML = right + '<small> / ' + total + ' 题</small>';
+  $("endWord").textContent = word;
+
+  const rv = $("review"); rv.innerHTML = "";
+  if (wrongList.length === 0){
+    rv.innerHTML = '<div class="rv"><span class="r">全部答对，没有错题！</span><span class="t">10 道题你都答对了，元旦知识、动脑筋、成语灯谜样样在行。把这份劲儿带到新学年里吧！</span></div>';
+  } else {
+    wrongList.forEach(w => {
+      const d = document.createElement("div");
+      d.className = "rv";
+      d.innerHTML = '<span class="w">第 ' + w.n + ' 题</span>　<span class="t">' + w.q + '</span>'
+        + '<span class="t">你选的是：<span class="w">' + w.your + '</span>　正确答案是：<span class="r">' + w.ok + '</span></span>'
+        + '<span class="t">💡 ' + w.e + '</span>';
+      rv.appendChild(d);
+    });
+  }
+  showPage("endPage");
+}
+
+function restart(){
+  newRound();
+  idx = 0; right = 0; wrongList = []; answered = false;
+  showPage("quizPage"); loadQ();
+}
+
+/* 键盘操作：A-D 选择，回车下一关 */
+document.addEventListener("keydown", e => {
+  if ($("quizPage").style.display === "none") {
+    if (e.key === "Enter" && $("startPage").style.display !== "none"){ e.preventDefault(); $("startBtn").click(); }
+    return;
+  }
+  const k = e.key.toUpperCase();
+  if (LET.includes(k) && !answered){ e.preventDefault(); pick(LET.indexOf(k)); }
+  else if (e.key === "Enter" && answered){ e.preventDefault(); nextQ(); }
+});
+
+$("bankNum").textContent = BANK.length;
+$("startBtn").onclick = () => {
+  PER_ROUND = Math.max(1, Math.min(BANK.length, parseInt($("perSel").value, 10) || 10));
+  newRound();
+  idx = 0; right = 0; wrongList = []; answered = false;
+  showPage("quizPage"); loadQ();
+};
+
+/* 打印答题纸 */
+function printPaper(){
+  buildPaper();
+  window.print();
+}
+function buildPaper(){
+  const list = $("paperList"); list.innerHTML = "";
+  QUIZ.forEach((q, i) => {
+    const d = document.createElement("div");
+    d.className = "pq";
+    d.innerHTML = "<b>" + (i+1) + ".</b> " + q.q + "　（" + q.opts.join("　") + "）";
+    list.appendChild(d);
+  });
+  const h = $("paperHead"), r = $("paperRow");
+  h.innerHTML = "<th>题号</th>" + QUIZ.map((q,i)=>"<th>"+(i+1)+"</th>").join("");
+  r.innerHTML = "<td>你的答案</td>" + QUIZ.map(()=>"<td>&nbsp;</td>").join("");
+}
+
+/* 打印成绩单 */
+let resultHTML = "";
+function printResult(){
+  resultHTML = $("review").innerHTML;
+  const old = $("paper").innerHTML;
+  buildPaper();
+  $("paperList").innerHTML = '<div class="pq"><b>本次成绩：</b>' + right + ' / ' + QUIZ.length
+    + ' 题　获得奖章：' + $("medal").textContent + '</div>' + resultHTML;
+  window.print();
+  $("paper").innerHTML = old;
+}
+
+/* 顶部飘雪 */
+(function(){
+  const c = $("snow"), x = c.getContext("2d"); let s = [];
+  function size(){ c.width = innerWidth; c.height = innerHeight; }
+  size(); addEventListener("resize", size);
+  for (let i=0;i<40;i++) s.push({x:Math.random()*innerWidth, y:Math.random()*innerHeight, r:Math.random()*3+1, v:Math.random()*.5+.2});
+  (function loop(){
+    x.clearRect(0,0,c.width,c.height);
+    x.fillStyle = "#fff6dd";
+    s.forEach(p => {
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill();
+      p.y += p.v; p.x += Math.sin(p.y/40)*.4;
+      if (p.y > c.height+5){ p.y = -5; p.x = Math.random()*c.width; }
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
